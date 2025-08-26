@@ -1,4 +1,4 @@
-# 🚚 AI 배달 상담 챗봇 시스템
+# 🚚 HackaThon25 - AI 배달 상담 챗봇 시스템
 
 LangGraph와 Streamlit을 활용한 프로덕션 수준의 멀티 에이전트 배달 상담 시스템입니다.
 
@@ -119,8 +119,8 @@ powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 ### 2. 프로젝트 클론 및 설정
 ```bash
 # 프로젝트 클론
-git clone https://github.com/your-username/AI-Agent.git
-cd AI-Agent
+git clone https://github.com/sungchan-jupyter/HackaThon25.git
+cd HackaThon25
 
 # uv로 의존성 설치 (pyproject.toml 기반)
 uv sync
@@ -134,7 +134,7 @@ uv pip install -r requirements.txt
 ### 3. 환경 변수 설정
 ```bash
 # .env 파일 생성
-cp env_sample .env
+cp .env.example .env
 
 # .env 파일 편집 (API 키 입력)
 OPENAI_API_KEY=your_openai_api_key_here
@@ -144,11 +144,14 @@ LANGCHAIN_TRACING_V2=true  # 선택사항
 
 ### 4. 애플리케이션 실행
 ```bash
-# 최신 버전 (6개 에이전트)
-uv run streamlit run chatbot/04-chatbot-add-agent.py
+# 최신 버전 (6개 에이전트) - 추천!
+uv run streamlit run src/04-chatbot-add-agent.py
 
-# 또는 기본 버전 (3개 에이전트)
-uv run streamlit run chatbot/03-chatbot-기능추가.py
+# 3개 에이전트 버전
+uv run streamlit run src/03-chatbot-기능추가.py
+
+# 기본 버전
+uv run streamlit run src/02-chatbot-baseline.py
 ```
 
 ## 📖 사용법
@@ -206,25 +209,25 @@ uv run streamlit run chatbot/03-chatbot-기능추가.py
 ## 📁 파일 구조
 
 ```
-AI-Agent/
-├── README.md                          # 프로젝트 설명서
-├── requirements.txt                    # Python 의존성 (기존 방식)
-├── pyproject.toml                     # 현대적 Python 프로젝트 설정
-├── uv.lock                           # 정확한 의존성 버전 고정
-├── env_sample                        # 환경변수 템플릿
-├── .env                             # 환경변수 (생성 필요)
-├── chatbot/
-│   ├── 01-chatbot-beginner.ipynb     # 기초 튜토리얼
-│   ├── 02-chatbot-baseline.py        # 기본 챗봇
-│   ├── 03-chatbot-기능추가.py         # 3개 에이전트 버전
-│   ├── 04-chatbot-add-agent.py       # 6개 에이전트 버전 (최신)
-│   ├── simple_agents.py              # 간단한 에이전트 예제
-│   ├── baemin_agent.py              # 배민 스타일 에이전트
-│   └── agent_architecture.py        # 아키텍처 설명
-└── tutorial/                        # LangGraph 학습 자료
+HackaThon25/
+├── .gitignore                        # Git 제외 파일 설정
+├── .env.example                      # 환경변수 템플릿
+├── README.md                         # 프로젝트 설명서
+├── requirements.txt                  # Python 의존성 (기존 방식)
+├── pyproject.toml                   # 현대적 Python 프로젝트 설정
+├── src/                             # 메인 애플리케이션
+│   ├── 02-chatbot-baseline.py       # 기본 챗봇
+│   ├── 03-chatbot-기능추가.py        # 3개 에이전트 버전
+│   └── 04-chatbot-add-agent.py      # 6개 에이전트 버전 (최신)
+└── notebooks/                       # 학습 자료 및 튜토리얼
+    ├── 01-chatot-beginner.ipynb     # 기초 튜토리얼
     ├── 01-LangGraph-Introduction.ipynb
     ├── 02-LangGraph-ChatBot.ipynb
-    └── ...
+    ├── 03-LangGraph-Agent.ipynb
+    ├── 04-LangGraph-Agent-With-Memory.ipynb
+    ├── 05-LangGraph-Streaming-Outputs.ipynb
+    ├── 06-LangGraph-Human-In-the-Loop.ipynb
+    └── LangGraph-개요.pdf
 ```
 
 ## 🛠️ 기술 스택
@@ -249,18 +252,21 @@ uv add --dev pytest black
 # 의존성 업데이트
 uv lock --upgrade
 
-# 가상환경 활성화
-source .venv/bin/activate
+# 애플리케이션 실행
+uv run streamlit run src/04-chatbot-add-agent.py
 ```
 
 ### 전통적인 방식
 ```bash
-# 가상환경 생성
+# 가상환경 생성 및 활성화
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 
 # 의존성 설치
 pip install -r requirements.txt
+
+# 애플리케이션 실행
+streamlit run src/04-chatbot-add-agent.py
 ```
 
 ## 🤝 기여하기
@@ -285,7 +291,7 @@ pip install -r requirements.txt
 
 프로젝트에 대한 질문이나 제안사항이 있으시면 언제든 연락주세요!
 
-- GitHub Issues: [이슈 생성](https://github.com/your-username/AI-Agent/issues)
+- GitHub Issues: [이슈 생성](https://github.com/your-username/HackaThon25/issues)
 - Email: your-email@example.com
 
 ---
